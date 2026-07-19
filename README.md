@@ -16,7 +16,7 @@ A command-line Python tool combining multiple everyday utilities into one menu-d
 
 ## How to Run
 ...bash
-python main.py
+...python main.py
 
 
 ## What I Learned
