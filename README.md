@@ -1,6 +1,6 @@
 # Personal Utility Assistant
 
-A command-line Python tool combining multiple everyday utilities into one menu-driven system for an daily life use.
+A command-line Python tool combining multiple everyday utilities into one menu-driven system for daily life use.
 
 ## Features
 - **Contact Book** — Add, search, delete, and view contacts (dictionary-based CRUD)
