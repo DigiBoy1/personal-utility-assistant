@@ -1,4 +1,4 @@
-
+import re
 contact  = {}
 # contact = defaultdict(list)
 def show_menu():
@@ -10,7 +10,13 @@ def show_menu():
 def add_con():
     name = input("Enter name :")
     phone = input("Enter phone number  : " )
+    while not re.match(r"^\d{10}$", phone):
+        print(f"invalid number {phone} enter valid number: Try again")
+        phone = input("Enter phone number")
     email = input("Enter email  :  ")
+    while not re.match(r"^\w+@\w+\.\w+$", email):
+        print(f"invalid mail {email} : Try again")
+        email = input("Enter email  ")
     contact[name] = {
          "phone": phone , 
          "email": email
