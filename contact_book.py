@@ -1,5 +1,19 @@
 import re
-contact  = {}
+import json
+def load_data():
+    try:
+        with open("contacts.json","r")as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return{}
+    
+def save_contacts():
+    with open("contacts.json","w") as f:
+        json.dump(contact,f,indent=4)
+                   
+contact = load_data()
+
+
 # contact = defaultdict(list)
 def show_menu():
     print("1. Add contact")
@@ -20,9 +34,10 @@ def add_con():
     contact[name] = {
          "phone": phone , 
          "email": email
-           }
+         }
+    save_contacts()
     print(f"contact {name} added successfully")
-
+        
 def search():
     nam = input("Enter name :  ")
     if nam in contact:
@@ -33,6 +48,7 @@ def delete():
     nam = input("Enter name  :  ")
     if nam in contact:
         contact.pop(nam)
+        save_contacts()
         print(f"contact {nam } deleted successfully")
     else:
         print("Contact not found ")
